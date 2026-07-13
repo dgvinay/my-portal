@@ -1,0 +1,39 @@
+{
+  "blogs": [
+    {
+      "id": 1,
+      "category": ".NET",
+      "title": "Best Practices",
+      "description": "Best practices to follow in .NET development for writing clean, maintainable, and efficient code.",
+      "link": "https://blog.com"
+    },
+    {
+      "id": 2,
+      "category": ".NET",
+      "title": "Async/Await Patterns",
+      "description": "Understanding and implementing async/await patterns correctly in .NET applications.",
+      "link": "https://blog.com"
+    },
+    {
+      "id": 3,
+      "category": "AWS",
+      "title": "Pillars of Design",
+      "description": "How to design cloud native applications following AWS architectural best practices.",
+      "link": "https://blog.com"
+    },
+    {
+      "id": 4,
+      "category": "AWS",
+      "title": "Lambda Optimization",
+      "description": "Techniques to optimize AWS Lambda functions for better performance and cost efficiency.",
+      "link": "https://blog.com"
+    },
+    {
+      "id": 5,
+      "category": "TypeScript",
+      "title": "Advanced Types",
+      "description": "Mastering advanced TypeScript types and generics for type-safe applications.",
+      "link": "https://blog.com"
+    }
+  ]
+}

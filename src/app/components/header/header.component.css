@@ -217,6 +217,10 @@
     color: var(--navbar-text) !important;
 }
 
+.dropdown-divider {
+    border-color: var(--border-color);
+}
+
 @media (max-width: 992px) {
     .dropdown-menu {
         background-color: transparent;
