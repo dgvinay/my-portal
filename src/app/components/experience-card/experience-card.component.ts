@@ -1,5 +1,5 @@
 import { NgFor, NgStyle } from '@angular/common';
-import { AfterViewChecked, Component, ElementRef, Input } from '@angular/core';
+import { AfterViewChecked, ChangeDetectorRef, Component, ElementRef, Input } from '@angular/core';
 import { IWorkExperience } from '../../interfaces/work-experience';
 
 @Component({
@@ -15,7 +15,7 @@ export class ExperienceCardComponent implements AfterViewChecked {
 
   @Input() exp!: IWorkExperience;
 
-  constructor(private elRef: ElementRef) {}
+  constructor(private elRef: ElementRef, private cdr: ChangeDetectorRef) {}
 
   ngAfterViewChecked() {
     this.updateVline();
@@ -27,13 +27,21 @@ export class ExperienceCardComponent implements AfterViewChecked {
     const startYear = nativeEl.querySelector('.experience-card-start-year') as HTMLElement | null;
 
     if (!endYear || !startYear) {
-      this.vlineHeight = '0px';
+      if (this.vlineHeight !== '0px') {
+        this.vlineHeight = '0px';
+        this.cdr.markForCheck();
+      }
       return;
     }
 
     const endYearBottom = endYear.offsetTop + endYear.offsetHeight;
     const startYearTop = startYear.offsetTop;
+    const height = Math.max(0, startYearTop - endYearBottom);
+    const newHeight = `${isNaN(height) ? 0 : height}px`;
 
-    this.vlineHeight = `${Math.max(0, startYearTop - endYearBottom)}px`;
+    if (this.vlineHeight !== newHeight) {
+      this.vlineHeight = newHeight;
+      this.cdr.markForCheck();
+    }
   }
 }
