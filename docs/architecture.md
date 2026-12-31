@@ -50,6 +50,15 @@ Global theme variables, shared element styles, and transitions are defined in `s
 - `src/app/models/` — work-experience model classes.
 - `src/assets/data/` — JSON files fetched by application services.
 - `src/assets/images/` — logos, profile imagery, recognitions, and other static images.
-- `docs/` — architecture and component reference documentation.
+- `tests/application.spec.ts` — consolidated Angular/Karma unit-test suite.
+- `docs/` — application and development documentation.
 
-For component responsibilities, see [components.md](components.md). For data flow and service contracts, see [data-and-services.md](data-and-services.md).
+The Angular work-experience service requests `assets/data/work-experiences.json`,
+which maps to `src/assets/data/work-experiences.json` in the served app. The
+similarly named file under `src/app/data/` is not the runtime source.
+
+For component responsibilities, see [components.md](components.md). For data
+flow and service contracts, see [data-and-services.md](data-and-services.md).
+The full documentation index is [README.md](README.md), with local setup and
+test guidance in [development.md](development.md) and agent guidance in
+[agentic-ai.md](agentic-ai.md).

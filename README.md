@@ -1,31 +1,64 @@
 # my-portal
 
-My portfolio website, built with Angular, Bootstrap, and Font Awesome. It includes profile, experience, academics, recognitions, projects, and blog pages, with responsive navigation and light/dark themes.
+Personal portfolio website for Vinay Dandinashivara, built with Angular 17,
+standalone components, and server-side rendering. It includes profile,
+experience, academics, recognitions, projects, and blog pages with responsive
+navigation and a persisted light/dark theme.
+
+[![Portal Deployment](https://github.com/dgvinay/my-portal/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/dgvinay/my-portal/actions/workflows/main.yml)
+
+## Run locally
+
+Install the locked dependencies and start the Angular development server:
+
+```bash
+npm ci
+npm start
+```
+
+The site is served at `http://localhost:4200`. To create a production build:
+
+```bash
+npm run build
+```
+
+To serve the built application with SSR:
+
+```bash
+npm run serve:ssr:my-portal
+```
+
+The SSR server listens on port `4000` by default; set `PORT` to use another
+port. Run the unit test suite with `npm test`. It uses Angular's Karma builder
+and ChromeHeadless.
+
+## Application
+
+The portfolio includes a home page and sections for work experience,
+academics, recognitions, about me, projects, and blog posts. Work experience
+and blogs are loaded from JSON files under `src/assets/data/`. The header
+provides responsive navigation, blog category links, and a persisted
+light/dark theme toggle.
+
+The application uses Angular standalone components, routing, and SSR with
+client hydration. Bootstrap and Font Awesome styles are loaded from CDNs in
+`src/index.html`. Angular UI logic should use templates, bindings, services,
+and native DOM APIs rather than jQuery.
+
+## Agentic AI
+
+Agentic AI is used as a development aid for repository maintenance; it is not
+a feature running in the portfolio website. Coding agents should follow
+[`.github/copilot-instructions.md`](.github/copilot-instructions.md), read the
+relevant [technical documentation](docs/README.md), and update `docs/` in the
+same change whenever application code, behavior, data, assets, or
+configuration changes.
 
 ## Documentation
 
-Architecture and feature references are in the sibling `docs/` directory:
-
-- [Application architecture](docs/architecture.md) — bootstrap, routes, rendering, styling, and repository layout.
-- [Components](docs/components.md) — routed pages, shared shell, and reusable UI components.
-- [Data and services](docs/data-and-services.md) — JSON data sources, service responsibilities, and type flow.
-
-## Development
-
-Install dependencies with `npm install`, then use these scripts:
-
-| Command | Purpose |
-| --- | --- |
-| `npm start` | Start the Angular development server. |
-| `npm run build` | Build the application, including its configured prerender output. |
-| `npm test` | Run the Karma unit-test suite. |
-| `npm run watch` | Rebuild when source files change. |
-
-The application uses Angular standalone components. Keep UI behavior in Angular templates, services, and native DOM APIs rather than adding jQuery-based component logic.
-
-#### Note on jQuery
-- This project avoids using jQuery for Angular component logic.
-- Use Angular templates, services, and native DOM APIs instead of jQuery-based DOM manipulation.
-
-#### Build Status
-[![Portal Deployment](https://github.com/dgvinay/my-portal/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/dgvinay/my-portal/actions/workflows/main.yml)
+- [Technical documentation index](docs/README.md)
+- [Architecture and routes](docs/architecture.md)
+- [Components](docs/components.md)
+- [Data and services](docs/data-and-services.md)
+- [Development and testing](docs/development.md)
+- [Agentic AI workflow](docs/agentic-ai.md)
