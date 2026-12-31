@@ -1,4 +1,3 @@
-import { stringify } from "node:querystring";
 import { IWorkExperience } from "../interfaces/work-experience";
 
 export class WorkExperience implements IWorkExperience {

@@ -37,7 +37,7 @@ export class ExperienceCardComponent implements AfterViewChecked {
     const endYearBottom = endYear.offsetTop + endYear.offsetHeight;
     const startYearTop = startYear.offsetTop;
     const height = Math.max(0, startYearTop - endYearBottom);
-    const newHeight = `${isNaN(height) ? 0 : height}px`;
+    const newHeight = `${Number.isFinite(height) ? height : 0}px`;
 
     if (this.vlineHeight !== newHeight) {
       this.vlineHeight = newHeight;
