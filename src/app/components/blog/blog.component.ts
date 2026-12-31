@@ -15,7 +15,7 @@ import { BlogCardComponent } from '../blog-card/blog-card.component';
 export class BlogComponent implements OnInit {
   allBlogs: Blog[] = [];
   blogs: Blog[] = [];
-  selectedCategory: string = '';
+  selectedCategory: string | null = null;
   categories: string[] = [];
   searchTerm: string = '';
   isLoading: boolean = true;
@@ -30,7 +30,7 @@ export class BlogComponent implements OnInit {
       this.categories = categories;
       if (categories.length > 0) {
         this.route.params.subscribe(params => {
-          this.selectedCategory = params['category'] || categories[0];
+          this.selectedCategory = params['category'] ?? null;
           this.loadBlogsByCategory(this.selectedCategory);
         });
       }
@@ -38,9 +38,11 @@ export class BlogComponent implements OnInit {
     });
   }
 
-  loadBlogsByCategory(category: string): void {
+  loadBlogsByCategory(category: string | null): void {
     this.selectedCategory = category;
-    this.allBlogs = this.blogService.getBlogsByCategory(category);
+    this.allBlogs = category
+      ? this.blogService.getBlogsByCategory(category)
+      : this.blogService.getBlogs().blogs;
     this.applySearch();
   }
 

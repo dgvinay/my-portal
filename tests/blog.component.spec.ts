@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BlogComponent } from './blog.component';
+import { ActivatedRoute } from '@angular/router';
+import { of } from 'rxjs';
+import { BlogComponent } from '../src/app/components/blog/blog.component';
+import { BlogService } from '../src/app/services/blog.service';
 
 describe('BlogComponent', () => {
   let component: BlogComponent;
@@ -8,7 +11,11 @@ describe('BlogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BlogComponent]
+      imports: [BlogComponent],
+      providers: [
+        { provide: BlogService, useValue: { categories$: of([]) } },
+        { provide: ActivatedRoute, useValue: { params: of({}) } }
+      ]
     })
     .compileComponents();
     

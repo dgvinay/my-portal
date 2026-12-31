@@ -6,6 +6,10 @@
     <div class="blog-categories" *ngIf="categories.length > 0">
         <div class="category-label">Filter by Category:</div>
         <div class="category-buttons">
+            <button class="category-btn" [class.active]="selectedCategory === null"
+                (click)="loadBlogsByCategory(null)">
+                All Blogs
+            </button>
             <button *ngFor="let category of categories" class="category-btn"
                 [class.active]="selectedCategory === category" (click)="loadBlogsByCategory(category)">
                 {{category}}
@@ -23,7 +27,7 @@
     </ng-container>
 
     <div class="no-blogs-message" *ngIf="!isLoading && blogs.length === 0">
-        <p>No blogs found for this category.</p>
+        <p>No blogs found for this selection.</p>
     </div>
 
     <div class="loading-message" *ngIf="isLoading">

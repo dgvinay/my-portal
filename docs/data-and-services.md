@@ -4,7 +4,7 @@
 
 `BlogService` loads `src/assets/data/blogs.json` with Angular `HttpClient`. It stores the fetched blog list in the source JSON order and publishes sorted, unique categories through `categories$`. It also exposes the list and exact-category filtering methods used by the Blog page. `Blog` and `BlogList` contracts are declared in `src/app/interfaces/blog.ts`; each `Blog` has `id`, `category`, `title`, `description`, and `link` fields.
 
-The header subscribes to the category stream to construct its Blog dropdown. The menu's “All Blogs” link navigates to `/blog`, but this route selects the first available sorted category; it is not an all-categories listing. `/blog/:category` requests an exact category match. The Blog page's category controls filter locally without changing the route. Search is a case-insensitive substring match against titles and descriptions within the selected category; the search term remains when switching categories. Blog cards render the title and description and open the entry's `link` in a new browser tab. The current sample data has five entries across `.NET`, AWS, and TypeScript categories, and their links currently point to `https://blog.com` as placeholders.
+The header subscribes to the category stream to construct its Blog dropdown. Its “All Blogs” link navigates to `/blog`, which displays the complete blog list across all categories. `/blog/:category` requests an exact category match. The page also includes an All Blogs filter button alongside the category buttons; selecting it restores all entries. Category controls filter locally without changing the route. Search is a case-insensitive substring match against titles and descriptions in the current selection, and the search term remains when switching categories or returning to All Blogs. Blog cards render the title and description and open the entry's `link` in a new browser tab. The current sample data has five entries across `.NET`, AWS, and TypeScript categories, and their links currently point to `https://blog.com` as placeholders.
 
 The service starts loading when constructed. Its category subject initially emits an empty list; the Blog component clears its loading flag on that initial emission, before the HTTP request completes. A fetch failure is logged by the service and leaves the list empty without a separate error state, so the page can show its “No blogs found” empty state rather than a distinct loading or error message.
 
@@ -15,8 +15,6 @@ The service starts loading when constructed. Its category subject initially emit
 - `src/app/interfaces/work-experience.ts` defines the experience record shape.
 - `src/app/interfaces/work-experience-list.array.ts` defines the list contract.
 - `src/app/models/work-experience.ts` and `src/app/models/work-experience-list.ts` define the model classes.
-
-A similarly named file exists at `src/app/data/work-experiences.json`, but the active service fetches the copy under `src/assets/data/`.
 
 ## Theme state
 
@@ -31,4 +29,4 @@ A similarly named file exists at `src/app/data/work-experiences.json`, but the a
 
 ## Tests
 
-Unit tests are configured through Angular's Karma builder and stored under `tests/` (with some component-local specs under `src/app/`). Run the project's `npm test` script to launch the test runner. Test setup for components that inject services should provide mocks for those dependencies when practical.
+Unit tests are configured through Angular's Karma builder and all `*.spec.ts` files are stored under `tests/`. Run the project's `npm test` script to launch the test runner. Test setup for components that inject services should provide mocks for those dependencies when practical.

@@ -21,7 +21,7 @@ The current routes are:
 | `/recognitions` | Recognitions |
 | `/about-me` | About Me |
 | `/projects` | Projects |
-| `/blog` | Blog (initially selects the first available category) |
+| `/blog` | Blog (all categories) |
 | `/blog/:category` | Blog filtered to a category |
 
 The route table does not currently define a wildcard or not-found page.
@@ -54,8 +54,8 @@ Global theme variables, shared element styles, and transitions are defined in `s
 - `docs/` — application and development documentation.
 
 The Angular work-experience service requests `assets/data/work-experiences.json`,
-which maps to `src/assets/data/work-experiences.json` in the served app. The
-similarly named file under `src/app/data/` is not the runtime source.
+which maps to `src/assets/data/work-experiences.json` in the served app. This
+asset is the single work-experience JSON source used by the application.
 
 For component responsibilities, see [components.md](components.md). For data
 flow and service contracts, see [data-and-services.md](data-and-services.md).
