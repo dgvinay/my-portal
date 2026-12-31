@@ -38,7 +38,7 @@ The “All Blogs” label routes to `/blog`, which displays posts across every c
 
 ### Blog
 
-`blog/` provides an **All Blogs** filter, category filtering, and search across blog titles and descriptions. It obtains blog data and categories from `BlogService`; `/blog` and the All Blogs filter show entries from every category, while `/blog/:category` opens a category-specific listing. Selecting a category or All Blogs in the page filters locally without changing the route, and the search term is retained when the selection changes. A route category with no exact match displays the empty state. A category-specific card is rendered by `blog-card/` and opens the configured external link in a new tab.
+`blog/` provides an **All Blogs** filter, category filtering, and search across blog titles and descriptions. It obtains blog data and categories from `BlogService`; `/blog` and the All Blogs filter show entries from every category, while `/blog/:category` opens a category-specific listing. A category field can be a comma-separated list, and the service treats each trimmed value as a separate membership, so one blog can appear under multiple category controls and routes. Selecting a category or All Blogs in the page filters locally without changing the route, and the search term is retained when the selection changes. Route parameter changes independently update the selected category, so navigating from a category route to `/blog` selects the All Blogs filter. A route category with no match displays the empty state. A category-specific card is rendered by `blog-card/` and opens the configured external link in a new tab.
 
 ## Reusable components
 
@@ -48,7 +48,7 @@ The “All Blogs” label routes to `/blog`, which displays posts across every c
 
 ### Blog card
 
-`blog-card/` accepts a blog entry and displays its summary and external full-article link. It is used by the Blog page.
+`blog-card/` accepts a blog entry and displays its summary and external full-article link. It is used by the Blog page. The description is bound with Angular's sanitized `[innerHTML]`, so safe HTML such as `<br />`, `<strong>`, and `<em>` is interpreted while unsafe HTML is removed by Angular's sanitizer.
 
 ## Component conventions
 

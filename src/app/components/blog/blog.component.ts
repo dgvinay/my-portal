@@ -19,6 +19,7 @@ export class BlogComponent implements OnInit {
   categories: string[] = [];
   searchTerm: string = '';
   isLoading: boolean = true;
+  private routeCategory: string | null = null;
 
   constructor(
     private blogService: BlogService,
@@ -26,13 +27,17 @@ export class BlogComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.route.params.subscribe(params => {
+      this.routeCategory = params['category'] ?? null;
+      if (this.categories.length > 0) {
+        this.loadBlogsByCategory(this.routeCategory);
+      }
+    });
+
     this.blogService.categories$.subscribe(categories => {
       this.categories = categories;
       if (categories.length > 0) {
-        this.route.params.subscribe(params => {
-          this.selectedCategory = params['category'] ?? null;
-          this.loadBlogsByCategory(this.selectedCategory);
-        });
+        this.loadBlogsByCategory(this.routeCategory);
       }
       this.isLoading = false;
     });

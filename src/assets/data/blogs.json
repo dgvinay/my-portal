@@ -3,37 +3,79 @@
     {
       "id": 1,
       "category": ".NET",
-      "title": "Best Practices",
-      "description": "Best practices to follow in .NET development for writing clean, maintainable, and efficient code.",
-      "link": "https://blog.com"
+      "title": "Memory allocation — Stack v/s Heap",
+      "description": "What difference does it make if the variable is stored in the stack or the heap?",
+      "link": "https://medium.com/stackademic/memory-allocation-stack-v-s-heap-24e8c0752162"
     },
     {
       "id": 2,
       "category": ".NET",
-      "title": "Async/Await Patterns",
-      "description": "Understanding and implementing async/await patterns correctly in .NET applications.",
-      "link": "https://blog.com"
+      "title": "SOLID | Dependency Inversion Principle",
+      "description": "How does this principle help to build loosely coupled systems?",
+      "link": "https://medium.com/@dvinay/solid-dependency-inversion-principle-0ae714b10e83"
     },
     {
       "id": 3,
-      "category": "AWS",
-      "title": "Pillars of Design",
-      "description": "How to design cloud native applications following AWS architectural best practices.",
-      "link": "https://blog.com"
+      "category": ".NET",
+      "title": "SOLID | Interface Segregation Principle",
+      "description": "Why do fat interfaces cause issues in the programs?",
+      "link": "https://medium.com/@dvinay/solid-interface-segregation-principle-6a8502d1db59"
     },
     {
       "id": 4,
-      "category": "AWS",
-      "title": "Lambda Optimization",
-      "description": "Techniques to optimize AWS Lambda functions for better performance and cost efficiency.",
-      "link": "https://blog.com"
+      "category": ".NET",
+      "title": "SOLID | Liskov’s Substitution Principle",
+      "description": "How does keeping a class substitutable help in programming?",
+      "link": "https://medium.com/@dvinay/solid-liskovs-substitution-principle-a9bea3415615"
     },
     {
       "id": 5,
-      "category": "TypeScript",
-      "title": "Advanced Types",
-      "description": "Mastering advanced TypeScript types and generics for type-safe applications.",
-      "link": "https://blog.com"
+      "category": ".NET",
+      "title": "SOLID | Open Closed Principle",
+      "description": "Advantages of keeping a class open for extension and closed for modification.",
+      "link": "https://medium.com/@dvinay/solid-open-closed-principle-9380f40958c9"
+    },
+    {
+      "id": 6,
+      "category": ".NET",
+      "title": "SOLID | Single Responsibility Principle",
+      "description": "Why should a class or a method have only one responsibility?",
+      "link": "https://medium.com/@dvinay/solid-single-responsibility-principle-24f526e6834c"
+    },
+    {
+      "id": 7,
+      "category": ".NET, C#",
+      "title": "Pass by reference | ref parameter in C#",
+      "description": "Does using the ref parameter have no effect on the objects that are reference types?",
+      "link": "https://medium.com/@dvinay/dotnet-pass-by-reference-in-csharp-96c3c95d8f77"
+    },
+    {
+      "id": 8,
+      "category": "AWS, Github",
+      "title": "Publishing angular application to AWS using Github actions",
+      "description": "Building and deploying code from Github to AWS is quite simple. But it can become a daunting task if you do not know how to use Github actions.",
+      "link": "https://medium.com/@dvinay/github-publishing-angular-application-to-aws-using-github-actions-a2c43e464d08"
+    },
+    {
+      "id": 9,
+      "category": "AWS, Angular",
+      "title": "Access Denied error with Angular app hosted on CloudFront / S3",
+      "description": "In my previous post, I spoke about hosting a static website on AWS S3 with CloudFront CDN. All was good, my site was live and it was looking great. <br /> But then I refreshed the page and the website just broke. You might have noticed that when you refresh your angular application you get an error similar to the below one.",
+      "link": "https://medium.com/aws-in-plain-english/aws-angular-app-error-on-page-refresh-451c73fce6d9"
+    },
+    {
+      "id": 10,
+      "category": "AWS, Angular",
+      "title": "Static website hosting in AWS",
+      "description": "In my previous blog, I discussed steps in hosting a static website on AWS with S3 and CloudFront. It also included having a custom domain with a secure URL. <br /> In this blog, I will give you practical steps for achieving this goal. You can also visit here for the complete infrastructure covered in this story.",
+      "link": "https://medium.com/@dvinay/aws-static-website-hosting-in-aws-293bb039ff3c"
+    },
+    {
+      "id": 11,
+      "category": "AWS, Angular",
+      "title": "Hosting a static website on AWS",
+      "description": "Hosting a static website on AWS S3 was simple but then S3 does not support SSL. When I looked further, I found that CloudFront can help here as it supports both S3 as origin and SSL for the custom domain name.",
+      "link": "https://medium.com/@dvinay/aws-static-website-hosting-93a5c8ac08b8"
     }
   ]
 }

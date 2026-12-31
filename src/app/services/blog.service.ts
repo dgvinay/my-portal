@@ -19,7 +19,9 @@ export class BlogService {
     this.http.get<BlogList>('/assets/data/blogs.json').subscribe(
       (data) => {
         this.blogList = data;
-        const uniqueCategories = [...new Set(data.blogs.map(blog => blog.category))];
+        const uniqueCategories = [...new Set(data.blogs.flatMap(blog =>
+          this.parseCategories(blog.category)
+        ))];
         this.categoriesSubject.next(uniqueCategories.sort());
       },
       (error) => {
@@ -33,10 +35,16 @@ export class BlogService {
   }
 
   getBlogsByCategory(category: string) {
-    return this.blogList.blogs.filter(blog => blog.category === category);
+    return this.blogList.blogs.filter(blog =>
+      this.parseCategories(blog.category).includes(category)
+    );
   }
 
   getCategories(): string[] {
     return this.categoriesSubject.value;
+  }
+
+  private parseCategories(category: string): string[] {
+    return category.split(',').map(value => value.trim()).filter(Boolean);
   }
 }

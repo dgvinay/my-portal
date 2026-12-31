@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ThemeService } from '../../services/theme.service';
 import { BlogService } from '../../services/blog.service';
 import { CommonModule } from '@angular/common';
@@ -18,7 +18,8 @@ export class HeaderComponent implements OnInit {
 
   constructor(
     public themeService: ThemeService,
-    private blogService: BlogService
+    private blogService: BlogService,
+    private router: Router
   ) {
     this.categories$ = this.blogService.categories$;
   }
@@ -31,5 +32,10 @@ export class HeaderComponent implements OnInit {
 
   toggleTheme(): void {
     this.themeService.toggleTheme();
+  }
+
+  navigateToAllBlogs(event: Event): void {
+    event.preventDefault();
+    this.router.navigate(['/blog']);
   }
 }

@@ -50,7 +50,7 @@
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="blogDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Blog</a>
                     <ul class="dropdown-menu" aria-labelledby="blogDropdown">
-                        <li><a class="dropdown-item" routerLink="/blog" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show">All Blogs</a></li>
+                        <li><a class="dropdown-item" href="/blog" (click)="navigateToAllBlogs($event)" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show">All Blogs</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li *ngFor="let category of (categories$ | async)">
                             <a class="dropdown-item" [routerLink]="['/blog', category]" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show">{{category}}</a>

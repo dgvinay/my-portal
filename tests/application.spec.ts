@@ -9,6 +9,7 @@ import { routes } from '../src/app/app.routes';
 import { AboutMeComponent } from '../src/app/components/about-me/about-me.component';
 import { AcademicsComponent } from '../src/app/components/academics/academics.component';
 import { BlogComponent } from '../src/app/components/blog/blog.component';
+import { BlogCardComponent } from '../src/app/components/blog-card/blog-card.component';
 import { ExperienceCardComponent } from '../src/app/components/experience-card/experience-card.component';
 import { ExperienceComponent } from '../src/app/components/experience/experience.component';
 import { HeaderComponent } from '../src/app/components/header/header.component';
@@ -151,6 +152,22 @@ describe('BlogComponent', () => {
     expect(fixture.nativeElement.querySelectorAll('app-blog-card').length).toBe(3);
   });
 
+  it('selects All Blogs when the route params change to the all route', () => {
+    routeParams.next({ category: '.NET' });
+    fixture.detectChanges();
+    let buttons = fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>;
+    let allBlogsButton = Array.from(buttons)
+      .find(button => button.textContent?.trim() === 'All Blogs') as HTMLButtonElement;
+    expect(allBlogsButton.classList).not.toContain('active');
+
+    routeParams.next({});
+    fixture.detectChanges();
+    buttons = fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>;
+    allBlogsButton = Array.from(buttons)
+      .find(button => button.textContent?.trim() === 'All Blogs') as HTMLButtonElement;
+    expect(allBlogsButton.classList).toContain('active');
+  });
+
   it('returns to all posts when the All Blogs filter is clicked', () => {
     const buttons = fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>;
     const categoryButton = Array.from(buttons)
@@ -164,6 +181,81 @@ describe('BlogComponent', () => {
     allBlogsButton.click();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelectorAll('app-blog-card').length).toBe(3);
+  });
+});
+
+describe('BlogService', () => {
+  let httpController: HttpTestingController;
+  let service: BlogService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
+      providers: [BlogService]
+    });
+    httpController = TestBed.inject(HttpTestingController);
+    service = TestBed.inject(BlogService);
+  });
+
+  afterEach(() => {
+    httpController.verify();
+  });
+
+  it('splits comma-separated categories for discovery and filtering', () => {
+    const request = httpController.expectOne('/assets/data/blogs.json');
+    request.flush({
+      blogs: [
+        { id: 1, category: '.NET', title: 'Dotnet', description: 'First', link: 'https://example.com/1' },
+        { id: 2, category: '.NET, Programming', title: 'Solid', description: 'Second', link: 'https://example.com/2' },
+        { id: 3, category: 'AWS', title: 'Cloud', description: 'Third', link: 'https://example.com/3' }
+      ]
+    });
+
+    expect(service.getCategories()).toEqual(['.NET', 'AWS', 'Programming']);
+    expect(service.getBlogsByCategory('.NET').map(blog => blog.id)).toEqual([1, 2]);
+    expect(service.getBlogsByCategory('Programming').map(blog => blog.id)).toEqual([2]);
+    expect(service.getBlogs().blogs[1].category).toBe('.NET, Programming');
+  });
+});
+
+describe('BlogCardComponent', () => {
+  let fixture: ComponentFixture<BlogCardComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [BlogCardComponent]
+    }).compileComponents();
+    fixture = TestBed.createComponent(BlogCardComponent);
+  });
+
+  it('interprets safe HTML in a blog description', () => {
+    fixture.componentInstance.blog = {
+      id: 1,
+      category: 'Angular',
+      title: 'HTML description',
+      description: 'First line<br />Second line',
+      link: 'https://example.com'
+    };
+    fixture.detectChanges();
+
+    const description = fixture.nativeElement.querySelector('.blog-card-description') as HTMLElement;
+    expect(description.querySelector('br')).not.toBeNull();
+    expect(description.textContent).toBe('First lineSecond line');
+  });
+
+  it('removes unsafe HTML from a blog description', () => {
+    fixture.componentInstance.blog = {
+      id: 1,
+      category: 'Angular',
+      title: 'Unsafe description',
+      description: 'Safe text<script>alert("unsafe")</script>',
+      link: 'https://example.com'
+    };
+    fixture.detectChanges();
+
+    const description = fixture.nativeElement.querySelector('.blog-card-description') as HTMLElement;
+    expect(description.querySelector('script')).toBeNull();
+    expect(description.textContent).toBe('Safe text');
   });
 });
 
