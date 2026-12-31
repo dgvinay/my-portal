@@ -9,17 +9,21 @@
 
 ## Required documentation updates
 
-Every change to application code or behavior must include a corresponding
-update under `docs/` in the same change. This includes changes to components,
-templates, styles, routes, services, data/assets, application configuration,
-or build/test configuration. Update the document that describes the affected
-area; add or restructure documentation when a new application area is
-introduced. Keep documented paths, commands, route behavior, and data sources
-consistent with the implementation.
+**Mandatory for every coding agent, whether running locally or in the cloud:**
+whenever an agent changes application code or behavior, it must update the
+corresponding documentation and any other applicable project documents in the
+same change. This includes changes to components, templates, styles, routes,
+services, data/assets, application configuration, or build/test
+configuration. Update the document that describes the affected area; add or
+restructure documentation when a new application area is introduced. Keep
+documented paths, commands, route behavior, and data sources consistent with
+the implementation.
 
-Update the root README when developer setup, user-facing usage, or the role of
-AI agents changes. A README edit does not replace the required technical-doc
-update under `docs/`.
+This is a required completion step, not optional follow-up work: do not mark
+an agentic code change complete or submit it without its documentation
+updates. Update the root README as well when developer setup, user-facing
+usage, or the role of AI agents changes. A README edit does not replace the
+required technical-doc update under `docs/`.
 
 Before editing, read the relevant documentation linked from
 [`docs/README.md`](../docs/README.md). When implementation and documentation

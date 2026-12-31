@@ -2,9 +2,11 @@
 
 ## Blog data
 
-`BlogService` loads `src/assets/data/blogs.json` with Angular `HttpClient`. It stores the fetched blog list and publishes sorted, unique categories through `categories$`. It also exposes the list and exact-category filtering methods used by the Blog page. `Blog` and `BlogList` contracts are declared in `src/app/interfaces/blog.ts`.
+`BlogService` loads `src/assets/data/blogs.json` with Angular `HttpClient`. It stores the fetched blog list in the source JSON order and publishes sorted, unique categories through `categories$`. It also exposes the list and exact-category filtering methods used by the Blog page. `Blog` and `BlogList` contracts are declared in `src/app/interfaces/blog.ts`; each `Blog` has `id`, `category`, `title`, `description`, and `link` fields.
 
-The header subscribes to the category stream to construct its Blog dropdown. The Blog page uses the same service for category selection and search. Search is applied locally to the selected category's titles and descriptions. The `/blog` route selects the first available sorted category; it is not currently an all-categories listing. If fetching the JSON fails, the service logs the error and retains its initial empty list; it does not currently expose an error state.
+The header subscribes to the category stream to construct its Blog dropdown. The menu's “All Blogs” link navigates to `/blog`, but this route selects the first available sorted category; it is not an all-categories listing. `/blog/:category` requests an exact category match. The Blog page's category controls filter locally without changing the route. Search is a case-insensitive substring match against titles and descriptions within the selected category; the search term remains when switching categories. Blog cards render the title and description and open the entry's `link` in a new browser tab. The current sample data has five entries across `.NET`, AWS, and TypeScript categories, and their links currently point to `https://blog.com` as placeholders.
+
+The service starts loading when constructed. Its category subject initially emits an empty list; the Blog component clears its loading flag on that initial emission, before the HTTP request completes. A fetch failure is logged by the service and leaves the list empty without a separate error state, so the page can show its “No blogs found” empty state rather than a distinct loading or error message.
 
 ## Work-experience data
 
