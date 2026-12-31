@@ -84,6 +84,9 @@
               "zone.js/testing"
             ],
             "tsConfig": "tsconfig.spec.json",
+            "include": [
+              "tests/**/*.spec.ts"
+            ],
             "assets": [
               "src/favicon.ico",
               "src/assets"
