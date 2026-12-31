@@ -46,11 +46,13 @@ accesses from server-side code paths.
 ## Tests and verification
 
 Angular's test target in `angular.json` discovers specs under `tests/`; the
-current consolidated suite is `tests/application.spec.ts`. Test files are
-kept outside `src` so application compilation does not include spec files.
-The suite covers the app shell, navigation/header, page components,
-experience rendering and data mapping, theme behavior, model defaults, and
-route configuration.
+consolidated suite is `tests/application.spec.ts`, with focused component and
+service specs also stored in that directory. Keep all `*.spec.ts` files under
+`tests/`, outside `src`, so application compilation does not include specs.
+Coverage includes the app shell, navigation/header, page components, blog
+category routes and all-post filtering, blog cards and service data, experience
+rendering and data mapping, theme behavior, model defaults, and route
+configuration.
 
 Run:
 

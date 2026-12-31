@@ -5,6 +5,7 @@ import { ExperienceComponent } from './components/experience/experience.componen
 import { AcademicsComponent } from './components/academics/academics.component';
 import { RecognitionsComponent } from './components/recognitions/recognitions.component';
 import { ProjectsComponent } from './components/projects/projects.component';
+import { BlogComponent } from './components/blog/blog.component';
 
 export const routes: Routes = [
     {
@@ -36,5 +37,15 @@ export const routes: Routes = [
         path: "projects",
         component: ProjectsComponent,
         title: "Profile"
+    },
+    {
+        path: "blog",
+        component: BlogComponent,
+        title: "dvinay.in | Blogs"
+    },
+    {
+        path: "blog/:category",
+        component: BlogComponent,
+        title: "dvinay.in | Blogs"
     }
 ];

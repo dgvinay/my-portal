@@ -6,6 +6,8 @@ documentation updates alongside changes to code, data, assets, or app
 configuration.
 
 - [Architecture, routes, and runtime data](architecture.md)
+- [Components](components.md)
+- [Data and services](data-and-services.md)
 - [Local development and testing](development.md)
 - [Agentic AI workflow](agentic-ai.md)
 

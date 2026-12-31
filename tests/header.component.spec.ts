@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, of } from 'rxjs';
 import { HeaderComponent } from '../src/app/components/header/header.component';
+import { BlogService } from '../src/app/services/blog.service';
 import { ThemeService } from '../src/app/services/theme.service';
 
 describe('HeaderComponent', () => {
@@ -20,7 +21,8 @@ describe('HeaderComponent', () => {
       imports: [HeaderComponent],
       providers: [
         provideRouter([]),
-        { provide: ThemeService, useValue: themeService }
+        { provide: ThemeService, useValue: themeService },
+        { provide: BlogService, useValue: { categories$: of([]) } }
       ]
     }).compileComponents();
 

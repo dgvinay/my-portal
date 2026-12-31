@@ -1,88 +1,64 @@
-# Application architecture
+# Application Architecture
 
 ## Overview
 
-The site is a single-page portfolio implemented with Angular 17 standalone
-components and TypeScript. Angular Router selects the page displayed beneath
-the shared header. The app is configured for server-side rendering (SSR),
-prerendering, and client hydration.
+This repository contains a portfolio website built with Angular 17 and standalone components. The application is organized around routed page components, shared services for data and theme state, and static JSON files served from the assets directory.
+
+## Application bootstrap and shell
+
+- `src/main.ts` bootstraps the standalone `AppComponent` with `appConfig`.
+- `src/app/app.component.html` keeps the shared header visible and renders the active page through Angular's `router-outlet`.
+- `src/app/app.config.ts` provides the route table, `HttpClient`, client hydration, and animations.
+- `src/app/app.routes.ts` maps URLs to page components and browser document titles.
+
+The current routes are:
+
+| Path | Page |
+| --- | --- |
+| `/` | Home |
+| `/experience` | Work experience |
+| `/academics` | Academics |
+| `/recognitions` | Recognitions |
+| `/about-me` | About Me |
+| `/projects` | Projects |
+| `/blog` | Blog (all categories) |
+| `/blog/:category` | Blog filtered to a category |
+
+The route table does not currently define a wildcard or not-found page.
+
+## Runtime flow
+
+1. Angular bootstraps the application and installs the shared providers.
+2. The root shell renders the header and the router outlet.
+3. The router creates the matching standalone page component.
+4. Data-backed pages use services to fetch JSON assets through `HttpClient`; the service maps or publishes the data for the component and its template.
+5. The theme service publishes theme changes and updates the document theme in the browser.
+
+## Rendering and hosting
+
+The project is configured for server-side rendering and prerendering. `src/main.server.ts` and `src/app/app.config.server.ts` provide the server bootstrap; `server.ts` uses Express and Angular's server rendering engine. Build settings in `angular.json` enable prerendering and copy `src/assets` into the built application. See the scripts in `package.json` for local development, build, tests, and serving the generated SSR output.
+
+## Styling and UI libraries
+
+Global theme variables, shared element styles, and transitions are defined in `src/styles.css`. Component-specific stylesheets handle page and component layouts. The UI uses Bootstrap classes and responsive conventions; Bootstrap and Font Awesome are loaded in `src/index.html`. Theme-specific colors are applied through CSS custom properties and the root `data-theme` attribute.
 
 ## Source layout
 
-```text
-src/
-  main.ts                    Browser bootstrap
-  main.server.ts             Server bootstrap
-  app/
-    app.component.*          Shared shell: header and router outlet
-    app.config*.ts            Browser and SSR providers
-    app.routes.ts             Route-to-component map
-    components/               Page and reusable UI components
-    services/                 Theme and work-experience services
-    models/                   Work-experience model classes
-    interfaces/               Work-experience contracts
-    data/                     Data files outside Angular's configured assets
-  assets/
-    data/work-experiences.json Runtime work-experience JSON asset
-    images/                    Site and recognition images
-tests/
-  application.spec.ts         Consolidated unit-test suite
-```
+- `src/app/components/` — routed pages and reusable UI components.
+- `src/app/services/` — blog data, work-experience data, and theme state.
+- `src/app/interfaces/` — TypeScript contracts for JSON-backed data.
+- `src/app/models/` — work-experience model classes.
+- `src/assets/data/` — JSON files fetched by application services.
+- `src/assets/images/` — logos, profile imagery, recognitions, and other static images.
+- `tests/application.spec.ts` — consolidated Angular/Karma unit-test suite.
+- `docs/` — application and development documentation.
 
-Angular's configured asset directory is `src/assets`. The work-experience
-service requests `assets/data/work-experiences.json`, which maps to
-`src/assets/data/work-experiences.json` in the served app.
+The Angular work-experience service requests `assets/data/work-experiences.json`,
+which maps to `src/assets/data/work-experiences.json` in the served app. This
+asset is the single work-experience JSON source used by the application.
 
-## Routes and pages
-
-| Path | Page | Responsibility |
-| --- | --- | --- |
-| `/` | Home | Introductory profile and social links with animated tooltips |
-| `/experience` | Experience | Loads experience entries and renders an experience card for each |
-| `/academics` | Academics | Education content |
-| `/recognitions` | Recognitions | Recognition and award content |
-| `/about-me` | About Me | Personal profile content |
-| `/projects` | Projects | Project summaries and technology tags |
-
-`src/app/app.component.html` owns the shared shell: `app-header` and
-`router-outlet`. Page routes and browser document titles are defined in
-`src/app/app.routes.ts`.
-
-## Data flow
-
-The experience page injects `WorkExperienceService`. The service issues an
-HTTP GET for `assets/data/work-experiences.json`, maps its lower-camel-case
-JSON fields into `WorkExperience` instances, and returns a
-`WorkExperienceList`. `ExperienceComponent` stores that list and passes each
-entry to `ExperienceCardComponent` through its `exp` input. The card displays
-the company, role, dates, responsibilities, and technology stack.
-
-When editing work-experience content, update the runtime asset
-`src/assets/data/work-experiences.json` and preserve the JSON shape expected
-by the service:
-
-- `companyName`, `designation`, `duration`
-- `startYear`, `endYear`
-- `technologyStack` (string array)
-- `responsibilities` (string array)
-
-## Theme and responsive UI
-
-`ThemeService` keeps the current `light` or `dark` theme in a `BehaviorSubject`.
-In a browser, it reads and writes the `theme-mode` local-storage key, sets
-`data-theme` on the root element, and applies document colors. It avoids
-browser APIs during server rendering. `HeaderComponent` subscribes to the
-theme stream, chooses the matching logo, and delegates toggle actions to the
-service. Global theme variables are in `src/styles.css`.
-
-The shared header has separate responsive layouts for desktop and small
-screens. Keep the small-screen theme toggle visible outside the collapsible
-navigation and avoid making the expanded menu cover page content.
-
-## Rendering and dependencies
-
-`src/app/app.config.ts` provides routing, `HttpClient`, hydration, and
-animations. `src/app/app.config.server.ts` adds server rendering providers.
-The Angular application builder is configured in `angular.json` to prerender
-and use `server.ts` as its Express SSR entry. Bootstrap and Font Awesome are
-loaded from CDN styles in `src/index.html`.
+For component responsibilities, see [components.md](components.md). For data
+flow and service contracts, see [data-and-services.md](data-and-services.md).
+The full documentation index is [README.md](README.md), with local setup and
+test guidance in [development.md](development.md) and agent guidance in
+[agentic-ai.md](agentic-ai.md).
